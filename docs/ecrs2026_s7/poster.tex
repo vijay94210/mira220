@@ -1,0 +1,280 @@
+\documentclass[a0,portrait]{a0poster}
+
+\setlength{\paperwidth}{84.1cm}
+\setlength{\paperheight}{118.9cm}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[left=2.15cm,right=2.15cm,top=3.0cm,bottom=3.0cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[svgnames]{xcolor}
+\usepackage[font=normalsize,labelfont=bf]{caption}
+\usepackage[scaled=0.96]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\graphicspath{{figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.62em}
+\setlength{\tabcolsep}{0.32em}
+\renewcommand{\arraystretch}{1.16}
+
+\definecolor{DeepTeal}{RGB}{0,101,105}
+\definecolor{HeritageBlue}{RGB}{25,74,99}
+\definecolor{Rust}{RGB}{172,66,43}
+\definecolor{Leaf}{RGB}{72,126,76}
+\definecolor{PaleTeal}{RGB}{224,240,238}
+\definecolor{WarmGray}{RGB}{244,242,238}
+\definecolor{RuleGray}{RGB}{188,194,193}
+\definecolor{Charcoal}{RGB}{33,39,42}
+
+\newcommand{\headingfont}{\fontfamily{ptm}\selectfont}
+\newcommand{\sectionbar}[1]{%
+  \par\vspace{0.16cm}
+  \noindent\colorbox{DeepTeal}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \centering\headingfont\bfseries\color{white}\fontsize{35}{39}\selectfont #1%
+    }%
+  }%
+  \par\vspace{0.22cm}
+}
+\newcommand{\metric}[2]{%
+  \colorbox{PaleTeal}{%
+    \parbox{0.45\linewidth}{\centering\bfseries #1\\[-0.05cm]\headingfont\fontsize{34}{38}\selectfont\color{HeritageBlue}#2}%
+  }%
+}
+\newcommand{\tightitems}{%
+  \setlength{\itemsep}{0.22em}%
+  \setlength{\parskip}{0pt}%
+  \setlength{\parsep}{0pt}%
+  \setlength{\topsep}{0.24em}%
+}
+
+\begin{document}
+\color{Charcoal}
+\fontsize{25}{37.5}\selectfont
+
+\begin{center}
+{\headingfont\bfseries\fontsize{60}{66}\selectfont\color{HeritageBlue}
+Low-Cost RGB-IR Multispectral Imaging\\[-0.08cm]
+for Non-Invasive Archaeological Prospection}\\[0.45cm]
+
+{\fontsize{30}{36}\selectfont
+Saanvi Nanekar$^{1,2}$, Lakshmi Pamula$^{1,3}$, Ovee Pimpalwadkar$^{1,4}$,
+Svara Ramakrishnan$^{1,5}$, Shruthi Vijay$^{1,4}$, Vijay Srinivasan$^{1}$}\\[0.28cm]
+
+{\fontsize{24}{29}\selectfont
+$^{1}$Darth Rappers FIRST LEGO League, North Carolina, USA \quad
+$^{2}$Panther Creek High School, North Carolina, USA\\
+$^{3}$Durham Academy, North Carolina, USA \quad
+$^{4}$Green Level High School, North Carolina, USA \quad
+$^{5}$Green Hope High School, North Carolina, USA}\\[0.22cm]
+
+{\fontsize{24}{29}\selectfont\itshape
+Student authors contributed equally; student-author order is alphabetical by last name.}
+\end{center}
+
+\vspace{0.25cm}
+{\color{Rust}\rule{\textwidth}{0.34cm}}
+\vspace{-0.65cm}
+
+% Fixed columns keep every section within its assigned column.
+\noindent
+\begin{minipage}[t]{0.317\textwidth}
+\sectionbar{Motivation}
+
+Excavation is destructive: once an archaeological layer is removed, it cannot be restored. Remote sensing can help teams focus fieldwork before digging and reduce disturbance to sensitive places.
+
+Professional multispectral payloads can be expensive, fragile, power-hungry, or difficult to process in the field. These barriers are especially important for small research teams, schools, and community archaeology programs.
+
+An affordable, portable RGB-IR camera could extend non-invasive survey to more users and support repeat ground imaging or future drone deployment.
+
+In feedback from eight archaeologists, drone-mounted multispectral imaging ranked highest for impact, practicality, and further development. Respondents emphasized ruggedness, ease of use, open-source design, and low cost.
+
+\colorbox{WarmGray}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+\textbf{Application goal:} reveal vegetation-stress patterns that may indicate buried walls, ditches, roads, or other features while reducing unnecessary disturbance.
+}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.317\textwidth}
+\sectionbar{Archaeological Signal}
+
+Buried structures can change soil depth, moisture, compaction, and drainage, which alter plant vigor. RGB-IR imaging measures red and near-infrared reflectance; NDVI maps can expose patterns difficult to see in ordinary photographs.
+
+\textbf{Buried walls} can leave shallower, drier soil above stone or compacted material. Plants may become shorter or stressed, changing the balance of red and near-infrared reflectance and often lowering NDVI.
+
+\textbf{Buried ditches} can retain deeper, moister soil. Plants may grow more vigorously, reflect more near-infrared light, and produce higher NDVI than the surrounding vegetation.
+
+Linear, rectilinear, or repeated contrast can help prioritize a survey area. Crop marks may only appear during particular growth stages, drought conditions, or seasons.
+
+\textbf{Interpretation rule:} an NDVI anomaly is a survey candidate, not proof of an archaeological feature.
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.317\textwidth}
+\sectionbar{Prototype}
+
+\begin{center}
+\includegraphics[width=0.34\linewidth]{arducam_mira220.png}\\[-0.03cm]
+{\fontsize{24}{31}\selectfont Arducam Mira220 RGB-IR USB camera used in the experiments.}
+\end{center}
+
+{\fontsize{24}{30}\selectfont
+\begin{tabular}{
+  >{\bfseries\raggedright\arraybackslash}p{0.21\linewidth}
+  >{\raggedright\arraybackslash}p{0.70\linewidth}}
+\toprule
+Sensor & Arducam Mira220 RGB-IR camera \\
+Optics & Fixed M12 lens with MidOpt DB850 dual-bandpass filter \\
+\bottomrule
+\end{tabular}
+}
+
+\vspace{0.18cm}
+\textbf{Processing workflow}
+
+\begin{center}
+\colorbox{WarmGray}{\parbox{0.94\linewidth}{\centering
+\textbf{RAW RGB-IR} $\rightarrow$ demosaic $\rightarrow$ crosstalk correction
+$\rightarrow$ red/NIR reflectance $\rightarrow$ \textbf{NDVI} $\rightarrow$ candidate review
+}}
+\end{center}
+
+Experiments captured RAW frames by USB on a laptop. The single image stream keeps red and near-infrared measurements co-registered, while open-source Python tools produce reproducible outputs.
+\end{minipage}
+
+\vspace{0.55cm}
+\sectionbar{Longitudinal Validation}
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash\bfseries}p{0.105\textwidth}
+                c c c}
+& \textbf{4 June 2026} & \textbf{5 June 2026} & \textbf{6 June 2026} \\[0.16cm]
+\textbf{Visible scene} &
+\includegraphics[width=0.145\textwidth]{longitudinal_rgb_2026_06_04_wide.jpg} &
+\includegraphics[width=0.145\textwidth]{longitudinal_rgb_2026_06_05_wide.jpg} &
+\includegraphics[width=0.145\textwidth]{longitudinal_rgb_2026_06_06_wide.jpg} \\[0.12cm]
+\textbf{MAPIR NDVI} &
+\includegraphics[width=0.145\textwidth]{longitudinal_mapir_ndvi_2026_06_04_wide.jpg} &
+\includegraphics[width=0.145\textwidth]{longitudinal_mapir_ndvi_2026_06_05_wide.jpg} &
+\includegraphics[width=0.145\textwidth]{longitudinal_mapir_ndvi_2026_06_06_wide.jpg} \\[0.12cm]
+\textbf{\shortstack[l]{Mira220 NDVI\\+ detected regions}} &
+\includegraphics[width=0.145\textwidth]{longitudinal_mira_region_2026_06_04_wide.jpg} &
+\includegraphics[width=0.145\textwidth]{longitudinal_mira_region_2026_06_05_wide.jpg} &
+\includegraphics[width=0.145\textwidth]{longitudinal_mira_region_2026_06_06_wide.jpg}
+\end{tabular}
+
+\vspace{0.12cm}
+\begin{minipage}{0.54\textwidth}
+\centering
+{\fontsize{24}{29}\selectfont Shared NDVI scale for both cameras}\\[-0.03cm]
+\includegraphics[width=0.88\linewidth,height=0.62cm]{ndvi_scale.png}\\[-0.05cm]
+{\fontsize{24}{29}\selectfont
+\makebox[0.88\linewidth]{\makebox[0pt][l]{$-0.2$ low}\hfill
+\makebox[0pt][c]{$0.25$ mid}\hfill
+\makebox[0pt][r]{$0.7$ high}}}
+\end{minipage}
+
+\vspace{0.10cm}
+{\fontsize{24}{31}\selectfont
+\textbf{Figure 1.} Same planted scene across three dates. MAPIR and Mira220 products use a fixed NDVI range ($-0.2$ to $0.7$); red outlines mark detected Mira220 vegetation regions. This validates measurement behavior, not archaeological-site detection.}
+\end{center}
+
+\vspace{0.18cm}
+\noindent
+\begin{minipage}[t]{0.317\textwidth}
+\sectionbar{Validation}
+
+Mira220 captures were compared with calibrated MAPIR Survey3N RGN imagery. ArUco markers supported geometric alignment, and valid-pixel-weighted $16\times16$ block means reduced sensitivity to isolated pixels.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Session} & \textbf{Captures} & \textbf{Pearson r} & \textbf{RMSE} \\
+\midrule
+2026-06-04 & 4 & 0.89 & 0.09 \\
+2026-06-05 & 4 & 0.78 & 0.17 \\
+2026-06-06 & 6 & 0.69 & 0.13 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.2cm}
+\metric{Strongest session}{r = 0.89}
+\hfill
+\metric{Three-session range}{RMSE = 0.09--0.17}
+
+\vspace{0.35cm}
+Agreement was moderate to strong as vegetation condition and valid matching area changed. These values describe NDVI agreement with MAPIR, not sensitivity or specificity for buried features.
+
+\sectionbar{Acknowledgements}
+
+We thank \textbf{Rajagopal Vijayaraghavan} and \textbf{Ashok Ramakrishnan} for coding assistance, and the archaeologists and technical experts who provided feedback on field needs and multispectral interpretation.
+
+Generative AI tools were used for drafting and consistency checking.
+
+\textbf{Conflict of Interest:} The authors declare no conflicts of interest.
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.317\textwidth}
+\sectionbar{Heritage Use}
+
+An affordable RGB-IR payload could support:
+\begin{itemize}\tightitems
+\item pre-excavation review where crop marks may indicate buried features;
+\item repeat monitoring without disturbing sensitive ground;
+\item survey planning for educational and community archaeology;
+\item targeting of higher-cost photogrammetry, LiDAR, GPR, or excavation.
+\end{itemize}
+
+Candidate maps can screen where to repeat imaging, add another sensing method, or conduct ground verification.
+
+\sectionbar{Limitations}
+
+\begin{itemize}\tightitems
+\item Validation used vegetation test scenes, not known archaeological sites.
+\item NDVI anomalies can also result from soil, irrigation, shadow, slope, crop type, disease, and season.
+\item Passive RGB-IR sensing depends on sunlight, radiometric calibration, flight geometry, and timing.
+\item Archaeological interpretation still requires context, expert review, and ground truth.
+\end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.317\textwidth}
+\sectionbar{Next Steps}
+
+\begin{enumerate}\tightitems
+\item Survey known buried walls, roads, ditches, and controlled mock targets.
+\item Add GPS/georeferencing and repeatable drone flight plans.
+\item Calibrate under variable sunlight and seasonal conditions.
+\item Tune candidate review for heritage patterns and compare with photogrammetry, LiDAR, GPR, and GIS layers.
+\end{enumerate}
+
+\sectionbar{Conclusions}
+
+Mira220 showed moderate-to-strong agreement with calibrated MAPIR NDVI across three sessions. The workflow is feasible for future cultural-heritage field testing.
+
+\colorbox{PaleTeal}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+\textbf{Current contribution:} a validated low-cost NDVI measurement workflow ready for archaeological field testing, not a validated archaeological-feature detector.
+}}
+
+\sectionbar{Selected References}
+
+{\fontsize{24}{29}\selectfont
+\textbf{[1]} Aqdus et al. (2012). Hyperspectral and multispectral archaeological cropmark detection. \textit{J. Archaeol. Sci.} 39, 1915--1924.\\
+\textbf{[2]} Materazzi \& Pacifici (2022). Drone multispectral imaging and vegetation indices for crop marks at Veii. \textit{JAS: Reports} 41, 103235.\\
+\textbf{[3]} Agapiou et al. (2012). Vegetation indices for archaeological crop marks. \textit{Remote Sens.} 4, 3892--3919.\\
+\textbf{[4]} Lasaponara \& Masini (2007). Crop marks using QuickBird multispectral imagery. \textit{J. Archaeol. Sci.} 34, 214--221.\\
+\textbf{[5]} Moriarty et al. (2019). Multi-temporal multispectral crop stress at Ravenshall. \textit{Archaeol. Prospect.} 26, 33--46.
+}
+\end{minipage}
+
+\vfill
+\begin{center}
+{\color{RuleGray}\rule{\textwidth}{2pt}}\\[0.18cm]
+{\fontsize{24}{29}\selectfont
+Project repository: \texttt{github.com/vijay94210/mira220}
+\quad\textbullet\quad
+Low-cost remote sensing for cultural heritage protection}
+\end{center}
+
+\end{document}
