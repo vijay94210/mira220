@@ -210,3 +210,13 @@ The project has moved through four broad phases:
 
 The current direction favors repeatable processing, clear audit outputs, and
 fast visual review of large image batches.
+
+### Frozen Experimental Multispectral Baseline (December 2026)
+
+A native RGB-IR CFA interpolation and four-channel correction baseline is
+available as `config/models/multispectral_hybrid_v1.yaml`. It uses narrowband
+reference experiments, provisional leakage correction and a separately fitted
+IR gain. `python -m mira220 process-multispectral <DB850 RAW or directory>`
+exports linear R/G/B/IR and seven derived vegetation indices. This baseline is
+experimental and independently named; `flat_patch_v1` remains the default
+production NDVI calibration. See [multispectral results](docs/narrowband_multispectral_results.md).

@@ -18,3 +18,19 @@ were promoted.
 
 The retained evidence is under `calibration/evidence/`.
 
+
+## Narrowband reconstruction and frozen multispectral baseline (December 2026)
+
+The six-filter experiment is preserved as reproducible code under
+`experiments/narrowband_reconstruction/` with the following documentation:
+
+- [Reconstruction plan](narrowband_reconstruction_plan.md)
+- [Tile reconstruction](narrowband_tile_results.md), [saturation](narrowband_saturation_results.md), [physics](narrowband_physics_results.md), and [full-resolution](narrowband_fullres_results.md) results
+- [Historical NDVI transfer](narrowband_historical_ndvi_results.md) and [June NDVI transfer](narrowband_june_ndvi_results.md)
+- [Filter normalization](narrowband_filter_normalization_review.md)
+- [Multispectral reconstruction and indices](narrowband_multispectral_results.md)
+
+The selected experimental reference is `config/models/multispectral_hybrid_v1.yaml`.
+Use `python -m mira220 process-multispectral <DB850 RAW or directory>` to apply
+it. Production `process` remains on `flat_patch_v1`. Generated outputs and raw
+captures remain excluded from Git.

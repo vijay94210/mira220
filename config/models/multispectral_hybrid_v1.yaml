@@ -1,0 +1,99 @@
+name: multispectral_hybrid_v1
+status: frozen experimental multispectral baseline; not production NDVI default
+input_channels:
+- R
+- G
+- B
+- IR
+output_channels:
+- R
+- G
+- B
+- IR
+input_preprocessing:
+  native_same_CFA_interpolation: 7x7 normalized tent, preserve observed sites
+  black_dn_assumed: 0
+  input_scale_dn: 3500
+  support_clip_dn: 3500
+  support_radius_raw_pixels: 6
+matrix_convention: output_row_vector = input_row_vector @ A + b; A rows are input
+  channels, columns are output channels
+A:
+- - 1.2018257391580631
+  - 0.14351393677957622
+  - -0.045710671189753464
+  - 0.0
+- - 0.34109763382473435
+  - 0.23423044364996226
+  - 0.08773584134901347
+  - 0.0
+- - -0.8887761501297763
+  - -0.05245677754623858
+  - 0.3362663285660119
+  - 0.0
+- - -0.7069411353375096
+  - -0.1633536636396994
+  - -0.3169851158428548
+  - 0.8374480204983861
+b:
+- 0.04652185573614934
+- 0.00584131258321105
+- 0.044196114821685034
+- 0.0
+assumed_reference_leakage_fractions_R_G_B:
+- 0.08
+- 0.06
+- 0.01
+provenance: One scene, DB850, partial direct narrowband targets with conditional leakage
+  subtraction; pre-existing provisional panel anchors. Selected retrospectively on
+  mean per-region per-channel RMSE. No MAPIR image fitting.
+warning: Do not apply display white balance or gamma before index calculation; scientific
+  mask is required. IR gain-only head is not a measured separation of visible leakage.
+source_candidate: refit_hybrid_gain_IR
+raw_shape:
+- 1400
+- 1600
+raw_pattern:
+- - G
+  - R
+  - G
+  - B
+- - IR
+  - G
+  - IR
+  - G
+- - G
+  - B
+  - G
+  - R
+- - IR
+  - G
+  - IR
+  - G
+capture_hashes_sha256:
+  red filter leaves. raw.raw: c8f98710e1092c69030a738b879801766792dd54bc2f632b6dc903171bc79858
+  green filter leaves. raw.raw: 9936ba042a39a1ea7a4d099422d8a66dc158bc15037f523a1f7b2b1df6815b94
+  blue filter leaves. raw.raw: bd32e99972198b52391621b5833b4bea29520ff952df456bf68f1f625ac95bb1
+  ir filter leaves. raw.raw: 84347384699a16c892f9ab42b3ca63526412ce9fd088ca587e4bac365471db30
+  ir filter leaves DB850-S14A. raw.raw: 422cb1090e68075de9d3f8a8ee31767053f744cd45ec18c44b093aa57a84ccb2
+  no filter leaves. raw.raw: 470291c566e32cc440fc7f13abade104b148db778fa8afa34b7574b5159f401c
+evaluation:
+  held_out_regions: 8
+  test_tiles: 1152
+  conditional_reference_region_mean_rmse:
+    R: 0.048214453550895306
+    G: 0.027821977327178803
+    B: 0.020616087267034178
+    IR: 0.07284566529892672
+  conditional_reference_pearson:
+    R: 0.7471291393929798
+    G: 0.9434167592624355
+    B: 0.8682929080412629
+    IR: 0.8551658707726759
+  observed_reference_remixed_region_mean_rmse:
+    R: 0.047389489307772155
+    G: 0.028901347225471833
+    B: 0.02037249014008148
+    IR: 0.07284566529892672
+  notes: Same-scene region-held-out evaluation; leakage fractions and panel scale
+    provisional. The all-region matrix is for exploratory processing only.

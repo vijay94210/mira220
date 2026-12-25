@@ -1,0 +1,42 @@
+# Stored RAW orientation is the ISP CFA tile mirrored left/right (width divisible by 4).
+raw_shape: [1400, 1600]
+clip_dn: 3500 # Conservative screening threshold for the observed ~3510 DN plateau.
+black_dn: 0 # No measured dark frame provided; sensitivity runs use 100 and 200 DN.
+marker_id: 830
+target: config/targets/aruco830_flat_patches.yaml
+target_reference: config/targets/aruco830_patch_reference.yaml
+captures:
+  R: red filter leaves. raw.raw
+  G: green filter leaves. raw.raw
+  B: blue filter leaves. raw.raw
+  IR: ir filter leaves. raw.raw
+  DB: ir filter leaves DB850-S14A. raw.raw
+  NONE: no filter leaves. raw.raw
+# Manually observed scene features on 400x350 tile previews. First four are
+# geometric refinement anchors; last three are separate alignment QA landmarks.
+# Order: narrow leaf tip, maple apex, right leaf apex, oak top, small leaf apex,
+# small white flower center, bottom of moss strip. Approximate (x,y) tile coords.
+landmarks:
+  DB: [[143,165], [211,155], [254,178], [156,227], [208,249], [223,239], [269,273]]
+  R: [[140,138], [222,121], [274,145], [167,212], [222,233], [243,220], [293,253]]
+  G: [[115,134], [198,127], [248,156], [130,209], [189,236], [210,225], [264,265]]
+  B: [[126,121], [214,102], [272,128], [153,200], [216,222], [238,208], [300,245]]
+  IR: [[112,159], [177,148], [217,163], [132,214], [175,231], [191,218], [233,246]]
+  # The no-filter scene is too bright for reliable leaf-anchor refinement.
+  NONE: [[95,170], [176,163], [240,180], [125,250], [186,275], [209,260], [267,296]]
+# Conservative interior ROIs in the DB850 scene; entire ROIs assigned to folds.
+# Board locations sample the relatively featureless background, not calibration cards.
+regions:
+  - {name: left_narrow_leaf, fold: train, center: [146,185], radius: 4}
+  - {name: maple_leaf, fold: train, center: [207,189], radius: 8}
+  - {name: oak_leaf, fold: train, center: [157,247], radius: 5}
+  - {name: moss_cluster, fold: train, center: [308,188], radius: 12}
+  - {name: board_left, fold: train, center: [99,146], radius: 12}
+  - {name: board_bottom, fold: train, center: [180,282], radius: 10}
+  - {name: broad_leaf, fold: validation, center: [170,181], radius: 5}
+  - {name: moss_strip, fold: validation, center: [273,248], radius: 4}
+  - {name: board_top_right, fold: validation, center: [292,128], radius: 10}
+  - {name: right_leaf, fold: test, center: [253,201], radius: 5}
+  - {name: curled_leaf, fold: test, center: [119,248], radius: 5}
+  - {name: small_leaf, fold: test, center: [208,261], radius: 4}
+  - {name: board_bottom_right, fold: test, center: [322,276], radius: 10}

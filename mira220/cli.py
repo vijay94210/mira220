@@ -862,6 +862,15 @@ def _validate_session(args: argparse.Namespace) -> int:
     return 0
 
 
+def _process_multispectral(args: argparse.Namespace) -> int:
+    # Load optional experimental dependencies only when this command is used.
+    from experiments.narrowband_reconstruction.apply_baseline import process_path
+
+    output = args.output_dir or DEFAULT_DATA_ROOT / "outputs" / "multispectral" / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+    print(f"Experimental DB850-only multispectral output: {output}")
+    return process_path(args.input, output, args.model, args.recursive)
+
+
 def build_parser() -> argparse.ArgumentParser:
     # argparse turns command-line text into structured Python values. Each
     # subparser below is one user-facing command, such as "process" or "collage".
@@ -891,6 +900,14 @@ def build_parser() -> argparse.ArgumentParser:
     process.add_argument("--force-candidates", action="store_true")
     _add_shared_paths(process)
     process.set_defaults(handler=_process)
+
+    # Explicitly opt into the experimental four-band baseline (DB850 only).
+    multispectral = subparsers.add_parser("process-multispectral", help="Apply the experimental DB850 R/G/B/IR baseline and indices.")
+    multispectral.add_argument("input", type=Path, help="DB850 RAW file or directory containing only DB850 RAWs")
+    multispectral.add_argument("--model", type=Path, default=ROOT / "config" / "models" / "multispectral_hybrid_v1.yaml")
+    multispectral.add_argument("--output-dir", type=Path)
+    multispectral.add_argument("--recursive", action="store_true")
+    multispectral.set_defaults(handler=_process_multispectral)
 
     # Process a session and optionally create a target-adjusted variant.
     process_session = subparsers.add_parser(
@@ -1012,4 +1029,3 @@ def main() -> None:
     # was attached with set_defaults(handler=...).
     args = build_parser().parse_args()
     raise SystemExit(args.handler(args))
-

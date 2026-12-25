@@ -118,6 +118,36 @@ contains a detectable target. The affine fit uses all measured target patches;
 Mapir images are not used for this adjustment. Markerless captures in the same
 run inherit the session affine correction when the fit succeeds.
 
+## Experimental Multispectral Baseline (DB850)
+
+`config/models/multispectral_hybrid_v1.yaml` is the frozen **experimental**
+R/G/B/IR baseline. It uses direct same-CFA interpolation, a leakage-adjusted
+ridge RGB matrix and an independent IR gain. It is separate from the default
+`flat_patch_v1` production NDVI model.
+
+Install the optional experiment dependencies and process a DB850 RAW or a
+directory containing only DB850 captures:
+
+```powershell
+python -m pip install -r experiments/narrowband_reconstruction/requirements.txt
+python -m mira220 process-multispectral "C:\Users\jayal\droid-data\raw\db850-capture.raw"
+```
+
+Use `--output-dir` for an explicit new output directory and `--recursive` for
+subdirectories. The filter cannot be identified automatically from a RAW;
+**do not pass the individual narrowband or no-filter captures** to this model.
+The default output is a new dated folder under `$MIRA220_DATA_ROOT/outputs/multispectral/`.
+
+Each capture contains float32 R/G/B/IR TIFFs (individual bands and `R_G_B_IR.tiff`),
+GLI, ExG, VARI, NDVI, GNDVI, ENDVI and EVI TIFFs, `input_support_mask.tiff`, a
+simple RGB display preview and model/source provenance. Unsupported RAW
+neighborhoods and undefined index values are NaN, not zero reflectance.
+The frozen model's coefficients, assumed preprocessing and partial-direct
+reference provenance are checked in; no calibration captures or prior generated
+outputs are required at inference. See [multispectral results](docs/narrowband_multispectral_results.md)
+and [filter normalization analysis](docs/narrowband_filter_normalization_review.md)
+for limitations and replication. This is not a fully validated reflectance model.
+
 ## Fit a Model
 
 ```powershell
@@ -269,4 +299,3 @@ python -m mira220 validate-session "C:\Users\jayal\droid-data\sessions\2026-06-0
 Results are written to
 `C:\Users\jayal\droid-data\outputs\sessions\<session-id>\`. Mapir images are
 never used to fit the target session adjustment.
-
